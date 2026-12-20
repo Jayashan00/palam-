@@ -1,0 +1,360 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------
+   Paalam design tokens
+   Indigo and violet with a king-coconut orange accent on soft lilac paper.
+   Every colour used in the UI is one of these roles, so dark mode is
+   a token swap and re-branding is a five-minute job.
+------------------------------------------------------------------- */
+:root {
+  --bg: #f6f5fc;
+  --surface: #ffffff;
+  --surface-2: #f9f8fe;
+  --ink: #16133d;
+  --muted: #5f5b80;
+  --line: #e4e1f3;
+  --line-strong: #cfcbe6;
+
+  --brand: #5b3df5;
+  --brand-strong: #4527d9;
+  --brand-soft: #ece8ff;
+  --on-brand: #ffffff;
+
+  --deep: #1f1470;
+  --deep-2: #2c1d96;
+  --on-deep: #f3f1ff;
+  --on-deep-muted: #bdb6ec;
+
+  --accent: #ff9a2e;
+  --accent-strong: #f58512;
+  --accent-ink: #2b1600;
+  --accent-soft: #fff1de;
+
+  --info: #2456d6;
+  --success: #1f8a4c;
+  --warn: #a96a12;
+  --danger: #c8324a;
+
+  /* chart series: fixed order, validated for colour-blind separation */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --grid: #ece9f7;
+
+  --shadow-pop: 0 24px 60px -20px rgb(31 20 112 / 0.38), 0 2px 8px rgb(31 20 112 / 0.08);
+  --shadow-lift: 0 14px 34px -18px rgb(31 20 112 / 0.45);
+}
+
+[data-theme='dark'] {
+  --bg: #0e0b2a;
+  --surface: #17133f;
+  --surface-2: #1e1950;
+  --ink: #efedff;
+  --muted: #a9a4d6;
+  --line: #2a2466;
+  --line-strong: #3a3385;
+
+  --brand: #9d8bff;
+  --brand-strong: #bdb0ff;
+  --brand-soft: #2a2270;
+  --on-brand: #120c3a;
+
+  --deep: #120c45;
+  --deep-2: #1b1363;
+  --on-deep: #f3f1ff;
+  --on-deep-muted: #a59ee0;
+
+  --accent: #ff9a2e;
+  --accent-strong: #ffad55;
+  --accent-ink: #2b1600;
+  --accent-soft: #3a2a12;
+
+  --info: #7fa2ff;
+  --success: #4cc98a;
+  --warn: #e5b454;
+  --danger: #ff7a8e;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --grid: #262060;
+
+  --shadow-pop: 0 24px 60px -20px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 14px 34px -18px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  --font-sans: 'Anek Latin Variable', 'Anek Tamil Variable', 'Noto Sans Sinhala Variable', ui-sans-serif,
+    system-ui, sans-serif;
+
+  --shadow-pop: var(--shadow-pop);
+  --shadow-lift: var(--shadow-lift);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pop: pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-slide-in: slide-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Long Sinhala and Tamil compounds wrap inside narrow tiles instead of pushing the page wide. */
+    overflow-wrap: break-word;
+  }
+  /* Sinhala and Tamil have taller glyphs and stacked marks: give them air. */
+  html:lang(si) body,
+  html:lang(ta) body {
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  html:lang(si) :is(h1, h2, h3, h4),
+  html:lang(ta) :is(h1, h2, h3, h4) {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Grid and flex children may shrink below their content, so long Sinhala or
+     Tamil words wrap instead of pushing the page sideways on phones. */
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  button,
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in oklab, var(--muted) 75%, transparent);
+  }
+}
+
+@layer components {
+  /* Display type: Anek's width axis opened up, weight pushed. */
+  .display {
+    font-stretch: 114%;
+    font-weight: 760;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  html:lang(si) .display,
+  html:lang(ta) .display {
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  /* The Latin wordmark keeps its shape in every language. */
+  .wordmark {
+    font-stretch: 114%;
+    font-weight: 760;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 7vw, 5.25rem);
+    max-width: 13ch;
+  }
+  html:lang(si) .hero-title,
+  html:lang(ta) .hero-title {
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    max-width: 26ch;
+  }
+  /* Home hero: two short lines beside the character scene. */
+  .hero-split {
+    font-size: clamp(2.2rem, 3.75vw, 3.3rem);
+    line-height: 1.06;
+  }
+  html:lang(si) .hero-split,
+  html:lang(ta) .hero-split {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1.3;
+  }
+  .section-title {
+    font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+    line-height: 1.08;
+  }
+  html:lang(si) .section-title,
+  html:lang(ta) .section-title {
+    font-size: clamp(1.5rem, 2.7vw, 2.05rem);
+    line-height: 1.35;
+  }
+  .hero-bg {
+    background:
+      radial-gradient(52% 70% at 84% 52%, #6a4dff 0%, transparent 66%),
+      radial-gradient(40% 60% at 0% 100%, #3d22d6 0%, transparent 64%),
+      var(--deep);
+  }
+  .dots {
+    background-image: radial-gradient(currentColor 1.4px, transparent 1.6px);
+    background-size: 16px 16px;
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee:hover .animate-marquee,
+  .marquee:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+  .wide {
+    font-stretch: 110%;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .container-page {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  /* The viaduct arch: the one signature shape of the brand. */
+  .arch {
+    border-radius: 999px 999px 0 0;
+  }
+  .scroll-clean {
+    scrollbar-width: none;
+  }
+  .scroll-clean::-webkit-scrollbar {
+    display: none;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2), var(--line), var(--surface-2));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: 8px;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
